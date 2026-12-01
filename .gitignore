@@ -1,0 +1,12 @@
+.modelos/
+.runtime/
+.env
+.env.*
+node_modules/
+dist/
+.vite/
+.venv/
+__pycache__/
+*.tsbuildinfo
+.DS_Store
+@db/

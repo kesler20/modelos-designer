@@ -1,0 +1,35 @@
+/* Shared reference palette, scoped to modal hosts. */
+.workflow-modal {
+  --modal-surface: #feffff;
+  --modal-navy: #1d2644;
+  --modal-blue: #7bc7fd;
+  --modal-hover: #d1d5db;
+  --modal-line: #e5e7eb;
+  color: var(--modal-blue);
+}
+.workflow-modal button:focus-visible,
+.workflow-modal input:focus-visible,
+.workflow-modal textarea:focus-visible,
+.workflow-modal select:focus-visible { outline: 2px solid var(--modal-blue); outline-offset: 3px; }
+
+/* Adapt retained form utility classes inside their modal host only. */
+.workflow-modal-form :is(p, label, h1, h2, h3, a) { color: var(--modal-blue); }
+.workflow-modal-form svg { color: var(--modal-blue); }
+.workflow-modal-form :is(input, textarea, select, pre, code) { color: var(--modal-navy); }
+.workflow-modal-form input::placeholder,
+.workflow-modal-form textarea::placeholder { color: #929398; opacity: 1; }
+.workflow-modal-form :is(.bg-white, .bg-gray-50, .bg-gray-100) { background-color: var(--modal-surface); }
+.workflow-modal-form .bg-gray-600,
+.workflow-modal-form [class~="bg-[rgb(75,85,99)]"] { background-color: var(--modal-navy); color: var(--modal-blue); }
+.workflow-modal-form [class~="text-[rgb(199,201,207)]"] { color: var(--modal-blue); }
+.workflow-modal-form .bg-green-600 { background-color: var(--modal-blue); color: var(--modal-navy); }
+.workflow-modal-form .bg-green-600 svg { color: var(--modal-navy); }
+.workflow-modal-form .bg-gray-600:hover,
+.workflow-modal-form .bg-green-600:hover { background-color: var(--modal-hover); }
+.workflow-modal-form .modal__card__btn--create,
+.workflow-modal-form .modal__card__btn--disable,
+.workflow-modal-form .bg-blue-500 { background: var(--modal-navy); color: var(--modal-blue); }
+.workflow-modal-form .modal__card__btn--create:hover,
+.workflow-modal-form .bg-blue-500:hover { background: var(--modal-hover); }
+.workflow-modal-form .modal__card__btn--disable { opacity: .45; }
+.workflow-modal-form .modal__card__btn--delete :is(p, svg) { color: inherit; }

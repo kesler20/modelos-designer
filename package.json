@@ -1,0 +1,30 @@
+{
+  "name": "model-os",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A visual workflow designer for composing reusable nodes.",
+  "type": "module",
+  "packageManager": "pnpm@10.7.0",
+  "scripts": {
+    "dev": "pnpm --dir frontend dev --host 127.0.0.1 --port 5173 --strictPort",
+    "type-check": "tsc -p backend/tsconfig.json --noEmit && pnpm --dir frontend type-check",
+    "build": "tsc -p backend/tsconfig.json && pnpm --dir frontend build",
+    "preview": "pnpm --dir frontend preview",
+    "dev:backend": "tsx backend/src/server.ts",
+    "agent:codex": "tsx backend/src/agent.ts codex",
+    "agent:claude": "tsx backend/src/agent.ts claude",
+    "node:register": "tsx backend/src/registerNode.ts",
+    "start:backend": "node backend/dist/backend/src/server.js"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "pgsql-ast-parser": "12.0.2",
+    "zod": "3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.28",
+    "esbuild": "0.21.5",
+    "tsx": "4.20.6",
+    "typescript": "5.8.3"
+  }
+}

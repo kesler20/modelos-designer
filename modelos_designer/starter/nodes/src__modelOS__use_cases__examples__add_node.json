@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "src__modelOS__use_cases__examples__add_node",
+  "name": "Add Node",
+  "namespace": "",
+  "category": "transformation",
+  "prompt": "",
+  "inputs": {
+    "a": "integer",
+    "b": "integer"
+  },
+  "config": {},
+  "defaults": {},
+  "outputs": {
+    "result": "integer"
+  },
+  "src": "generated/nodes/add_node.py:main",
+  "source_sha256": "5daabac6ddbc344fcec7e718bb06ef81ed55efc28a3fa4afe7d1e54d4ff87c25",
+  "call_style": "named",
+  "return_style": "value"
+}

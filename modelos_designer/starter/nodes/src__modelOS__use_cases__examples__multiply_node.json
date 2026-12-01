@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "src__modelOS__use_cases__examples__multiply_node",
+  "name": "Multiply Node",
+  "namespace": "",
+  "category": "transformation",
+  "prompt": "",
+  "inputs": {
+    "a": "integer",
+    "b": "integer"
+  },
+  "config": {},
+  "defaults": {},
+  "outputs": {
+    "result": "integer"
+  },
+  "src": "generated/nodes/multiply_node.py:main",
+  "source_sha256": "a6cd7ff14c46eaa658bd604d9dd5eca45f1fdca5f971538fce5fb884b8a3172b",
+  "call_style": "named",
+  "return_style": "value"
+}

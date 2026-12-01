@@ -1,0 +1,32 @@
+name: Installed modelOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, publish]
+  pull_request:
+
+permissions:
+  contents: read
+jobs:
+  install:
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15, macos-15-intel]
+        distribution: [wheel, sdist]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install build
+      - run: python -m build
+      - shell: python
+        run: |
+          import pathlib, subprocess, sys
+          suffix = '*.whl' if '${{ matrix.distribution }}' == 'wheel' else '*.tar.gz'
+          artifact, = pathlib.Path('dist').glob(suffix)
+          subprocess.run([sys.executable, '-m', 'pip', 'install', str(artifact)], check=True)
+      - run: python tests/release_smoke.py

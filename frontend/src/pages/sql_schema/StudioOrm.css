@@ -1,0 +1,136 @@
+
+
+.sql-schema-studio .diagram input, .sql-schema-studio .diagram select {
+  outline-color: var(--studio-blue);
+  border: 0.5px solid #f3f2f5;
+  padding: 7px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: darkslategray;
+  text-align: center;
+}
+
+.sql-schema-studio .arrowBtn {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  color: var(--studio-blue);
+  border: none;
+  font-size: 1em;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 5px 5px 40px rgb(158, 158, 158);
+  outline: none;
+  margin: 10% 30% 5%;
+}
+
+.sql-schema-studio .arrowBtn:hover {
+  box-shadow: 5px 5px 40px rgb(124, 121, 121);
+}
+
+.sql-schema-studio .diagram {
+  width: 580px;
+  --model-canvas-color: #f5f7fa;
+  cursor: pointer;
+}
+
+
+/*--- #e0d8ed ---*/
+
+.sql-schema-studio .grid-table {
+  width: 580px;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: 30px;
+  justify-content: center;
+  box-shadow: 5px 5px 40px rgb(230, 221, 221);
+  text-align: center;
+}
+
+.sql-schema-studio .diagram .object-name {
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.4rem;
+  border-radius: 8px;
+  color: var(--model-canvas-color);
+  background-color: #03c9d7;
+  width: 85%;
+  outline-color: #7a86e1;
+  border: 0.5px solid #f3f2f5;
+  padding: 7px;
+  text-align: center;
+}
+
+.sql-schema-studio input.object-name::placeholder {
+  color: whitesmoke;
+}
+
+.sql-schema-studio .object-name-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sql-schema-studio .orm-table-grip {
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sql-schema-studio .orm-table-grip:active { cursor: grabbing; }
+.sql-schema-studio .diagram:hover .orm-table-grip { background-color: #00b6c3; }
+
+.sql-schema-studio .table-meta-btn {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background-color: #03c9d7;
+  font-weight: 700;
+}
+
+.sql-schema-studio .table-name {
+  font-size: 0.9rem;
+  margin-top: 4px;
+  color: whitesmoke;
+}
+
+.sql-schema-studio .orm-table-row {
+  display: grid;
+  position: relative;
+  grid-template-columns: 20% 45% 20% 15%;
+}
+
+.sql-schema-studio .orm-table-row > select,
+.sql-schema-studio .orm-table-row > input {
+  min-width: 0;
+  background-color: rgb(255 255 255 / 38%);
+}
+
+.sql-schema-studio .orm-table-row > :is(input, select):focus {
+  outline: 2px solid #38bdf8;
+  outline-offset: -2px;
+}
+
+.sql-schema-studio .orm-table-row .arrowBtn,
+.sql-schema-studio .table-meta-btn { border: 1px solid var(--designer-action-border); }
+.sql-schema-studio .orm-table-row .arrowBtn { background-color: rgb(255 255 255 / 82%); }
+.sql-schema-studio :is(.arrowBtn, .table-meta-btn):focus-visible {
+  outline: 2px solid var(--designer-action-focus);
+  outline-offset: 2px;
+}
+
+.sql-schema-studio .orm-table-row .react-flow__handle {
+  width: 20px;
+  height: 20px;
+  top: 12px;
+}
+
+.sql-schema-studio .orm-column-target { left: 6px; background-color: green; }
+.sql-schema-studio .orm-column-source { right: 6px; background-color: yellow; }

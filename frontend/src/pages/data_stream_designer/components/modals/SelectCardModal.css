@@ -1,0 +1,183 @@
+/* Menu rules are copied from data_stream_designer, with selectors scoped here. */
+.dsd-ui { --dsd-surface: var(--secondary-color); --dsd-muted: var(--primary-color); --dsd-hover: #e3f2fd; --dsd-ink: var(--text-color); --dsd-line: #d6e2ea; --dsd-accent: var(--tertiary-color); color: var(--dsd-ink); }
+.dsd-ui button { font: inherit; color: inherit; cursor: pointer; }
+.dsd-ui button:disabled { opacity: .45; cursor: default; }
+.dsd-ui button:focus-visible, .dsd-ui input:focus-visible { outline: 2px solid var(--dsd-accent); outline-offset: 3px; }
+.dsd-ui .dsd-circle { width: 32px; height: 32px; flex: 0 0 32px; border: 1px solid var(--dsd-line); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: transparent; }
+
+.dsd-menu {
+  --bg: var(--modal-surface);
+  --dsd-hover: var(--modal-hover);
+  --dsd-ink: var(--modal-blue);
+  --dsd-icon-color: var(--modal-blue);
+  --dsd-accent: var(--modal-blue);
+  --dsd-line: var(--modal-line);
+  --nav-size: 50px;
+  --border-radius: 8px;
+  --speed: 500ms;
+  color: var(--dsd-ink);
+}
+
+/* Icon Button */
+.dsd-menu .icon-button {
+  --button-size: calc(var(--nav-size) * 0.5);
+  width: var(--button-size);
+  height: var(--button-size);
+  background-color: var(--modal-navy);
+  border-radius: 50%;
+  padding: 5px;
+  margin: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 300ms;
+}
+
+.dsd-menu .icon-button:hover {
+  filter: brightness(1.2);
+}
+
+.dsd-menu .icon-button svg {
+  color: var(--dsd-icon-color);
+  fill: var(--dsd-icon-color);
+  width: 20px;
+  height: 20px;
+}
+
+/* Dropdown Menu */
+
+.dsd-menu .dropdown {
+  position: absolute;
+  top: 58px;
+  width: 300px;
+  transform: translateX(-45%);
+  background-color: var(--bg);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  overflow: hidden;
+  transition: height var(--speed) ease;
+}
+
+.dsd-menu .menu {
+  width: 100%;
+}
+
+.dsd-menu .menu-item {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--border-radius);
+  transition: background var(--speed);
+  padding: 0.5rem;
+}
+
+.dsd-menu .menu-item .icon-button {
+  margin-right: 0.5rem;
+}
+
+.dsd-menu .menu-item .icon-button:hover {
+  filter: none;
+}
+
+.dsd-menu .icon-right {
+  margin-left: auto;
+}
+
+/* CSSTransition classes  */
+.dsd-menu .menu-primary-enter {
+  position: absolute;
+  transform: translateX(-110%);
+}
+.dsd-menu .menu-primary-enter-active {
+  transform: translateX(0%);
+  transition: all var(--speed) ease;
+}
+.dsd-menu .menu-primary-exit {
+  position: absolute;
+}
+.dsd-menu .menu-primary-exit-active {
+  transform: translateX(-110%);
+  transition: all var(--speed) ease;
+}
+
+.dsd-menu .menu-secondary-enter {
+  transform: translateX(110%);
+}
+.dsd-menu .menu-secondary-enter-active {
+  transform: translateX(0%);
+  transition: all var(--speed) ease;
+}
+
+.dsd-menu .menu-secondary-exit-active {
+  transform: translateX(110%);
+  transition: all var(--speed) ease;
+}
+
+
+/* Host integration. The source menu sits inside the app's focus and dismissal layer. */
+.dsd-menu .border-0\.1 { border-width: 0.1px; }
+.dsd-menu { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(300px, calc(100vw - 32px)); }
+.dsd-menu .dropdown { position: relative; top: auto; width: 100%; transform: none; max-height: calc(100dvh - 32px); overflow-y: auto; overflow-x: hidden; }
+.dsd-menu .menu-item { width: 100%; border: 0; background: transparent; text-align: left; }
+.dsd-menu .menu-item:hover { background: var(--dsd-hover); }
+.dsd-menu .menu[aria-hidden=true] { pointer-events: none; }
+.dsd-menu .dsd-row-label { min-width: 0; overflow-wrap: anywhere; }
+.dsd-menu .dsd-row-label small { display: block; font-size: 11px; opacity: .7; margin-top: 3px; }
+.dsd-menu .menu-item:has(small) { height: auto; min-height: 50px; }
+.dsd-menu .dsd-field { display: block; margin: 12px 8px; font-size: 13px; }
+.dsd-menu input, .dsd-menu textarea, .dsd-menu select { width: 100%; padding: 10px 12px; border: 1px solid var(--dsd-line); border-radius: 6px; background: var(--modal-surface); color: var(--modal-navy); margin-top: 5px; }
+.dsd-menu .dsd-submit { display: block; background: var(--modal-navy); color: var(--modal-blue); border: 0; border-radius: 6px; padding: 10px 16px; margin: 12px 8px; }
+.dsd-menu .dsd-submit:hover { background: var(--modal-hover); }
+.dsd-menu .dsd-message { margin: 12px 8px; font-size: 13px; overflow-wrap: anywhere; }
+.dsd-menu .dsd-error { color: #b42318; }
+.dsd-menu .dsd-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .dsd-menu .menu, .dsd-menu .dropdown { transition: none !important; } }
+
+.workflow-shell { display: flex; height: 100dvh; width: 100%; overflow: hidden; }
+.workflow-main { flex: 1; min-width: 0; height: 100%; overflow: auto; position: relative; }
+.workflow-sidebar { flex: 0 0 64px; z-index: 1001; }
+.workflow-sidebar .workflow-brand-icon { width: 32px; height: 32px; object-fit: contain; margin: 16px auto 20px; }
+.workflow-sidebar-controls { margin-top: clamp(96px, 18vh, 220px); }
+.node-source-light { position: absolute; top: -6px; left: -6px; width: 12px; height: 12px; border-radius: 50%; background: #3b82f6; box-shadow: 0 0 0 4px #dbeafe; }
+.node-source-changed { background: #f59e0b; box-shadow: 0 0 0 4px #fef3c7; animation: source-change-pulse 1.8s ease-in-out infinite; }
+@keyframes source-change-pulse { 50% { opacity: .45; box-shadow: 0 0 0 9px #fef3c700; } }
+@media (prefers-reduced-motion: reduce) { .node-source-changed { animation: none; } }
+.workflow-sidebar button:focus-visible { outline: 2px solid var(--tertiary-color); outline-offset: 2px; }
+.workflow-sidebar button:disabled { opacity: .45; }
+.dsd-drawer { --dsd-folder-width: min(240px, calc(100vw - 64px)); z-index: 1000; position: absolute; left: 64px; top: 0; height: 100dvh; max-width: calc(100vw - 64px); display: flex; overflow-x: auto; background: var(--dsd-surface); box-shadow: 8px 0 24px #243c531a; }
+.dsd-drawer-column { flex: 0 0 var(--dsd-folder-width); width: var(--dsd-folder-width); padding: 0 16px 20px 24px; overflow-y: auto; border-right: 1px solid var(--dsd-line); }
+.dsd-drawer-column header { display: flex; flex-direction: column; align-items: stretch; margin-bottom: 8px; }
+.dsd-drawer-parent-control { display: flex; justify-content: flex-end; padding: 16px 0; }
+.dsd-drawer-back { width: 40px; height: 40px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--dsd-muted); color: var(--dsd-accent); }
+.dsd-drawer-back svg { color: var(--dsd-accent); }
+.dsd-drawer-column h2 { font-size: 18px; font-weight: 400; text-align: center; }
+.dsd-drawer-column .dsd-location { font-size: 11px; overflow-wrap: anywhere; min-height: 30px; color: #64748b; text-align: center; }
+.dsd-drawer-column .dsd-folder-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 96px; padding: 8px 4px; width: 100%; border: 0; background: transparent; text-align: left; overflow-wrap: anywhere; }
+.dsd-drawer-column .dsd-folder-row:hover { color: #007d87; background: var(--dsd-hover); border-radius: 6px; }
+.dsd-drawer-column .dsd-folder-label { flex: 1; min-width: 0; color: #007d87; }
+.dsd-drawer-column .dsd-folder-row > svg { flex-shrink: 0; }
+.dsd-drawer-column small { font-size: 11px; opacity: .7; display: block; }
+
+/* Copied DSD drawer motion, scoped to avoid changing canvas animations. */
+@keyframes dsdSlideInLeftFadeIn {
+  from { transform: translateX(-110%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes dsdRotate {
+  0% { transform: rotate(180deg); }
+  100% { transform: rotate(0deg); }
+}
+.dsd-drawer .dsd-slide-in-left-fade-in-fast { animation: dsdSlideInLeftFadeIn 0.6s ease-out forwards; }
+.dsd-drawer .dsd-rotate-arrow { display: inline-block; animation: dsdRotate 0.5s ease-in-out forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .dsd-drawer .dsd-slide-in-left-fade-in-fast, .dsd-drawer .dsd-rotate-arrow { animation: none; }
+}
+
+.dsd-drawer-backdrop { position: fixed; inset: 0 0 0 64px; border: 0; background: transparent; z-index: 900; }
+.dataset-column-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.dataset-column-scroll::-webkit-scrollbar {
+  display: none;
+}
