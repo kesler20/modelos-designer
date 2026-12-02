@@ -25,6 +25,7 @@ export default function VariablesCard(props: { id: string; data: NodeConfig }) {
   const editor = events.editors[props.id];
   const active = editor?.active && ports.includes(editor.active) ? editor.active : ports[0];
   return <VariablesCardComponent
+    surfaceClassName="workflow-card-surface workflow-variable-surface"
     header={<>
       <p className="w-full text-center text-[#76889a] truncate">{props.data.name}</p>
       {ports.map((port, index) => <Handle key={port} type="source" id={port} position={Position.Right}

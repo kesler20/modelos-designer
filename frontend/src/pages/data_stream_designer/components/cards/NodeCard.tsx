@@ -138,7 +138,7 @@ export default memo(({ id, data }: { id: string; data: entities.NodeConfig }) =>
           </React.Fragment>
         );
       })}
-      <div className="min-w-[340px] bg-white shadow-xl rounded-xl pl-4 pr-4 pb-4 border-0.1 border-gray-300">
+      <div className="workflow-card-surface min-w-[340px] shadow-xl rounded-xl pl-4 pr-4 pb-4 border-0.1 border-gray-300">
         <div className="flex justify-end pt-2">
           {data.node_type !== CardDetail.Package ? (
             <p>{`(${extension})`}</p>

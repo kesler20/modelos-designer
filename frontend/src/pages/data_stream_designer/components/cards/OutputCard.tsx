@@ -20,7 +20,7 @@ export default memo(({ id, data }: { id: string; data: entities.NodeConfig }) =>
     <div
       className={`
       w-[60px] h-[60px] 
-      bg-white
+      workflow-card-surface
       rounded-full shadow-xl border-gray-400 border-0.1
       flex items-center justify-center
       `}

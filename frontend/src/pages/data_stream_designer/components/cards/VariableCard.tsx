@@ -75,6 +75,7 @@ export default memo(({ data }: { data: entities.NodeConfig }) => {
       })}
 
       <VariableCardComponent
+        surfaceClassName="workflow-card-surface workflow-variable-surface"
         {...variableConfigs}
         name={<PortLabel name={data.name} direction="output" shape={data.switched_on === false ? "null"
           : ShapeSchema.safeParse(Object.values(data.output_schema ?? {})[0]).success
