@@ -462,12 +462,10 @@ input[type="number"] {
   background: linear-gradient(145deg, rgb(255 255 255 / 88%), rgb(230 240 252 / 76%));
   border-color: rgb(100 116 139 / 14%);
   box-shadow: 0 8px 22px rgb(63 94 130 / 12%);
-  backdrop-filter: blur(12px);
 }
 
 .react-flow__node .workflow-variable-surface:hover {
-  background: linear-gradient(145deg, #f2faff, #dceefa);
-  box-shadow: 0 8px 22px rgb(63 94 130 / 16%);
+  box-shadow: 0 0 22px 5px rgb(144 206 246 / 45%), 0 8px 22px rgb(63 94 130 / 12%);
 }
 
 .designer-glass.designer-glass {
