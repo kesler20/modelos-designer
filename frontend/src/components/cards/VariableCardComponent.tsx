@@ -33,7 +33,7 @@ export default function VariableCardComponent(props: {
       {/* The card header */}
       <div className="flex items-center justify-between w-full">
         {/* Change the min value */}
-        <div className="ml-2 mr-2 mt-1 border-0.1 bg-gray-100 rounded-full border-gray-300 flex items-center justify-center w-[50px]">
+        <div className="ml-2 mr-2 mt-1 border-0.1 workflow-field bg-gray-100 rounded-full border-gray-300 flex items-center justify-center w-[50px]">
           <input
             type="number"
             placeholder={`min=${props.min}`}
@@ -48,7 +48,7 @@ export default function VariableCardComponent(props: {
         <p className="text-[#76889a] text-nowrap">{props.name}</p>
 
         {/* Change the maximum value */}
-        <div className="ml-2 mr-2 mt-1 border-0.1 bg-gray-100 rounded-full border-gray-300 flex items-center justify-center w-[50px]">
+        <div className="ml-2 mr-2 mt-1 border-0.1 workflow-field bg-gray-100 rounded-full border-gray-300 flex items-center justify-center w-[50px]">
           <input
             type="number"
             placeholder={`max=${props.max}`}
@@ -62,8 +62,8 @@ export default function VariableCardComponent(props: {
 
       {/* The Knob */}
       <Paper
-        className="flex justify-center items-center w-[210px] h-[190px]"
-        style={{ backgroundColor: props.surfaceClassName ? "transparent" : "rgb(250, 250, 250)" }}
+        className="workflow-dial-panel flex justify-center items-center w-[210px] h-[190px]"
+        style={props.surfaceClassName ? undefined : { backgroundColor: "rgb(250, 250, 250)" }}
       >
         <Knobs
           value={props.value}
@@ -83,7 +83,7 @@ export default function VariableCardComponent(props: {
       {/* The Footer */}
       <div className="flex justify-around w-full items-center">
         {/* Change the step size of the variable */}
-        <div className="ml-2 mr-2 border-0.1 bg-gray-100 rounded-full border-gray-300 flex items-center justify-center w-[50px]">
+        <div className="ml-2 mr-2 border-0.1 workflow-field bg-gray-100 rounded-full border-gray-300 flex items-center justify-center w-[50px]">
           <input
             type="number"
             placeholder={`stp=${props.stepSize}`}
@@ -95,7 +95,7 @@ export default function VariableCardComponent(props: {
         </div>
 
         {/* Change the value of the variable */}
-        <div className="ml-2 mr-2 border-0.1 bg-gray-100 rounded-full border-gray-300 flex items-center justify-center w-[50px]">
+        <div className="ml-2 mr-2 border-0.1 workflow-field bg-gray-100 rounded-full border-gray-300 flex items-center justify-center w-[50px]">
           <input
             type="number"
             placeholder={`val=${props.value}`}

@@ -464,6 +464,23 @@ input[type="number"] {
   box-shadow: 0 8px 22px rgb(63 94 130 / 12%);
 }
 
+.workflow-variable-surface .workflow-field {
+  background-color: #e0edf6;
+  color: #3b6077;
+}
+
+.workflow-variable-surface .workflow-field input {
+  color: #274c63;
+}
+
+.workflow-variable-surface .workflow-field input::placeholder {
+  color: #4e6c80;
+}
+
+.workflow-variable-surface .workflow-dial-panel {
+  background: linear-gradient(145deg, #f1f8fc, #e2eef7);
+}
+
 .react-flow__node .workflow-variable-surface:hover {
   box-shadow: 0 0 22px 5px rgb(144 206 246 / 45%), 0 8px 22px rgb(63 94 130 / 12%);
 }

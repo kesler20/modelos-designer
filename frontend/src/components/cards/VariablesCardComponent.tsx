@@ -66,13 +66,13 @@ export default function VariablesCardComponent(props: {
           {variable.values.length > props.previewCount && <p className="text-xs text-gray-400 mb-3">Showing {props.previewCount} of {variable.values.length} values</p>}
           {variable.error && <p role="alert" className="text-xs text-red-600 mb-3">{variable.error}</p>}
           <div className="flex items-center justify-between gap-3 text-xs text-gray-500">
-            <label className="flex items-center gap-1 bg-gray-100 rounded-full border-0.1 border-gray-300 px-2 py-1">min
+            <label className="flex items-center gap-1 workflow-field bg-gray-100 rounded-full border-0.1 border-gray-300 px-2 py-1">min
               <input aria-label={`${variable.name} minimum`} type="number" className="bg-transparent text-black w-[48px] text-xs text-center" value={variable.min} onChange={event => { if (event.target.value !== "") props.onEventBoundsChange(variable.port, "min", Number(event.target.value)); }} />
             </label>
-            <label className="flex items-center gap-1 bg-gray-100 rounded-full border-0.1 border-gray-300 px-2 py-1">len
+            <label className="flex items-center gap-1 workflow-field bg-gray-100 rounded-full border-0.1 border-gray-300 px-2 py-1">len
               <input aria-label={`${variable.name} length`} type="number" min={0} max={MAX_VARIABLE_ROWS} step={1} className="bg-transparent text-black w-[48px] text-xs text-center" value={variable.values.length} onChange={event => { if (event.target.value !== "") props.onEventLengthChange(variable.port, Number(event.target.value)); }} />
             </label>
-            <label className="flex items-center gap-1 bg-gray-100 rounded-full border-0.1 border-gray-300 px-2 py-1">max
+            <label className="flex items-center gap-1 workflow-field bg-gray-100 rounded-full border-0.1 border-gray-300 px-2 py-1">max
               <input aria-label={`${variable.name} maximum`} type="number" className="bg-transparent text-black w-[48px] text-xs text-center" value={variable.max} onChange={event => { if (event.target.value !== "") props.onEventBoundsChange(variable.port, "max", Number(event.target.value)); }} />
             </label>
           </div>

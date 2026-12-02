@@ -158,11 +158,11 @@ export default memo(({ id, data }: { id: string; data: entities.NodeConfig }) =>
             })}
         <div className="grid grid-cols-5 place-items-center pt-12 nodrag" onDoubleClick={event => event.stopPropagation()}>
             <button type="button" aria-label={sourceLabel} title={sourceLabel}
-              className="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-full" onClick={() => events.onEventOpen(id, data)}>
+              className="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-[#d7eaf6] hover:text-[#285974] rounded-full" onClick={() => events.onEventOpen(id, data)}>
               {group === "data-sets" ? <LuTable2 size={17} /> : <LuCode size={18} />}
             </button>
             <button type="button" aria-label={runLabel} title={runLabel}
-              className="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-full" onClick={() => events.onEventOpenRun(id, data)}>
+              className="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-[#d7eaf6] hover:text-[#285974] rounded-full" onClick={() => events.onEventOpenRun(id, data)}>
               <FaExternalLinkAlt size={14} />
             </button>
           <button type="button" aria-label={data.switched_on === false ? "Release node breakpoint" : "Pause before node"} title={data.switched_on === false ? "Release node breakpoint" : "Pause before node"}
@@ -172,7 +172,7 @@ export default memo(({ id, data }: { id: string; data: entities.NodeConfig }) =>
             <AiOutlinePoweroff />
           </button>
             <button type="button" aria-label="Show node documentation" title="Show node documentation"
-              className="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-full" onClick={() => events.onEventDocumentation(data)}><LuInfo size={17} /></button>
+              className="w-10 h-10 flex items-center justify-center text-gray-500 hover:bg-[#d7eaf6] hover:text-[#285974] rounded-full" onClick={() => events.onEventDocumentation(data)}><LuInfo size={17} /></button>
             <span className="w-10 h-10 flex items-center justify-center text-gray-600" title={group === "packages" ? "Package" : connector ? "Connector" : group === "data-sets" ? "Data set" : group === "utilities" ? "Utility" : "Transformation"}>{renderSystemIcon()}</span>
         </div>
       </div>
