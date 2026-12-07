@@ -10,7 +10,7 @@ Homebrew use `brew install uv`. Linux users can also use the standalone installe
 linked above. Open a new terminal and run
 
 ```shell
-uv tool install --python 3.13 modelos-designer
+uv tool install modelos-designer
 uv tool update-shell
 ```
 
@@ -34,9 +34,9 @@ workflow. Debug opens the current run in Prefect.
 
 Stop Designer, run `uv tool upgrade modelos-designer`, then run `modelos serve`
 from the same project. Upgrading the tool preserves the project workspace.
-Select a different supported interpreter with
+uv selects Python automatically. To choose a specific supported interpreter, use
 `uv tool install --force --python 3.12 modelos-designer`. The release matrix
-targets CPython 3.11 through 3.14 on Windows, Linux and macOS.
+verifies CPython 3.11 through 3.14 on Windows, Linux and macOS.
 
 ## Author nodes with a coding agent
 
@@ -57,7 +57,13 @@ modelos node register --request REQUEST_ID --approve
 
 The first two commands stage a proposal. Approve it in the designer or use the third command after reviewing the source. Registration adds the definition to the library. Add a canvas instance from the library to wire it into a workflow.
 
-## Build the distributions
+## Develop and release
+
+For Designer development, clone `https://github.com/kesler20/modelos-designer.git`
+once per machine and work on `main`. Pull before starting on a different
+machine. For workflow development, start Designer in the project that owns
+the workflow. Its `.modelos/` directory belongs to that project. Updating
+Designer or pulling its source does not transfer workflows between machines.
 
 The package includes compiled browser assets and the shared workflow validation contracts. Maintainers need Node.js and pnpm to rebuild these after editing TypeScript or React.
 
@@ -69,6 +75,18 @@ uv build
 ```
 
 The wheel and source distribution are written to `dist`. Both install with pip using their local file paths. The distribution name is `modelos-designer`.
+
+After building, test your source changes from the checkout with
+`uv run modelos serve --project PATH_TO_SCRATCH_PROJECT`. The global
+`modelos` command continues to run the released version.
+
+Every push to `main` builds and smoke-tests the wheel and source distribution.
+For a release, run `uv version X.Y.Z` with the new version, commit
+`pyproject.toml` and `uv.lock`, and push to `main`. After verification,
+the third GitHub Actions job publishes both tested archives to PyPI.
+Other machines pick up the release with `uv tool upgrade modelos-designer`.
+See the [release workflow](https://github.com/kesler20/modelos-designer/actions/workflows/package.yml)
+and the [published versions](https://pypi.org/project/modelos-designer/#history).
 
 ## Licence
 
