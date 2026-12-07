@@ -204,7 +204,6 @@ export function useStudioCanvas(props: StudioCanvasProps) {
 
   // ------------------------------------------------------ Column
   const handleEventSelectColumn = (tableId: string, columnId: string) => {
-    setViewRequest({ tableId, editor: true });
     if (editor?.kind === "column" && editor.column.id === columnId) { setEditor(undefined); return; }
     const column = getColumn(tableId, columnId);
     setEditor({ kind: "column", tableId, column: structuredClone(column) });

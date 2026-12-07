@@ -30,6 +30,7 @@
 }
 .schema-pane-toolbar {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   gap: clamp(12px, 2.5vw, 32px);
@@ -79,6 +80,15 @@
   background: transparent;
 }
 .schema-settings span { font-size: .875rem; color: #56677d; }
+.schema-settings { overscroll-behavior: contain; }
+.schema-settings:focus-visible { outline: 2px solid #167fbd; outline-offset: -2px; }
+.schema-column-descriptions { margin-top: 16px; font-size: .875rem; overflow-wrap: anywhere; }
+.schema-column-descriptions h2 { margin-bottom: 8px; font-weight: 600; }
+.schema-description-table + .schema-description-table { margin-top: 16px; }
+.schema-description-table h3 { padding: 8px 0; font-weight: 600; color: #56677d; }
+.schema-description-table dl > div { padding: 8px 0; border-top: var(--border); }
+.schema-description-table dt { font-weight: 600; }
+.schema-description-table dd { margin-top: 4px; white-space: pre-wrap; }
 .schema-edit-card { display: grid; gap: 16px; min-width: min(20rem, 75vw); padding: 24px; }
 .schema-edit-card h2 { font-weight: 600; }
 .schema-edit-card label { display: grid; gap: 4px; }

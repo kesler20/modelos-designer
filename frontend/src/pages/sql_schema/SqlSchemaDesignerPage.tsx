@@ -1,7 +1,8 @@
 import * as React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ReactFlowProvider } from "reactflow";
-import type { SchemaDesign, SchemaDesignSummary, SchemaDocument } from "../../../../shared/relational.types";
+import type { SchemaDesign, SchemaDesignSummary, SchemaDocument, SqlIdentifier } from "../../../../shared/relational.types";
+import { quoteSqlName } from "../../../../shared/renderRelationalSql";
 import Fab from "@mui/material/Fab";
 import Dialog from "@mui/material/Dialog";
 import { AiOutlineArrowDown, AiOutlineArrowUp } from "react-icons/ai";
@@ -34,6 +35,10 @@ import "./SqlSchemaDesignerPage.css";
 const api = new SchemaInterface();
 const defaultName = "Untitled schema";
 const activeSchemaKey = "modelos/active-schema";
+
+function displayIdentifier(identifier: SqlIdentifier) {
+  return identifier.quoted ? quoteSqlName(identifier) : identifier.name;
+}
 
 function download(name: string, contents: string, extension: "json" | "sql") {
   const url = URL.createObjectURL(new Blob([contents], { type: extension === "json" ? "application/json" : "text/plain" }));
@@ -318,12 +323,13 @@ function SchemaDesigner() {
       <div hidden={pickerOpen} aria-busy={restoring || busy} className="sql-schema-canvas" ref={element => { if (element) element.inert = restoring || busy || pickerOpen; }}>
         {studio.view}
         {!restoring && !busy && !design.document.tables?.length && <DSDEmptyState schema />}
-        <section className="schema-side-pane" aria-label="Schema settings and SQL results"
+        <section className="schema-side-pane" aria-label="Schema details and SQL results"
           onKeyDown={event => { if (event.key === "Escape") studio.onEventCloseEditor(); }}>
           <div className="schema-pane-toolbar">
             <Fab color="primary" size="small" className="schema-pane-arrow"
               sx={{ boxShadow: "none", "&:hover, &:active, &.Mui-focusVisible": { boxShadow: "none" } }}
-              aria-label="Toggle schema settings" aria-expanded={panelOpen || !!studio.editorElement || sql !== undefined}
+              aria-label={studio.editorElement ? "Close editor" : sql !== undefined ? "Close SQL preview" : "Toggle schema details"}
+              aria-expanded={panelOpen || !!studio.editorElement || sql !== undefined}
               onClick={() => {
                 if (studio.editorElement) studio.onEventCloseEditor();
                 else if (sql !== undefined) setSql(undefined);
@@ -355,9 +361,26 @@ function SchemaDesigner() {
                 <button type="button" onClick={() => download(design.name, sql, "sql")}>Download</button>
               </div>
               <pre tabIndex={0}>{sql}</pre>
-            </div> : panelOpen && <div className="schema-pane-body schema-settings">
+            </div> : panelOpen && <div className="schema-pane-body schema-settings" role="region" aria-label="Schema details" tabIndex={0}>
               <span>Folder</span>
               <output>/{design.namespace}</output>
+              {/* Columns in diagram order */}
+              {!!design.document.tables?.length && <div className="schema-column-descriptions">
+                <h2>Column descriptions</h2>
+                {design.document.tables.map(table => {
+                  const namespace = design.document.namespaces?.find(item => item.id === table.namespace_id);
+                  const tableName = displayIdentifier(table.name);
+                  return <div className="schema-description-table" key={table.id}>
+                    <h3>{namespace ? `${displayIdentifier(namespace.name)}.${tableName}` : tableName}</h3>
+                    <dl>
+                      {table.columns.map(column => <div key={column.id}>
+                        <dt>{displayIdentifier(column.name)}</dt>
+                        <dd>{column.description?.trim() ? column.description : "No description"}</dd>
+                      </div>)}
+                    </dl>
+                  </div>;
+                })}
+              </div>}
             </div>}
         </section>
       </div>
