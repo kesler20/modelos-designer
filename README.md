@@ -2,34 +2,41 @@
 
 modelOS is a local React workflow designer with a Python server and deterministic Prefect workflow compiler. Author typed Python nodes, connect them on the canvas, and inspect each simulation in Prefect.
 
-## Install and run
+## Install and launch
 
-Use a Python 3.13 virtual environment. From the release checkout, install the built wheel or install the checkout directly.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) once per machine.
+On Windows use `winget install --id astral-sh.uv -e`. On macOS or Linux with
+Homebrew use `brew install uv`. Linux users can also use the standalone installer
+linked above. Open a new terminal and run
 
 ```shell
-python -m pip install .
+uv tool install --python 3.13 modelos-designer
+uv tool update-shell
 ```
 
-Change to the directory where you want your workflows and run the designer.
+Open a new shell if uv updated your PATH. From your workflow project directory run
 
 ```shell
 modelos serve
 ```
 
-Visit http://127.0.0.1:3001/dsd to open the workflow designer. Use `--port` to change the port or `--project` to select a workspace. A new project starts with Add Node and Multiply Node. Existing projects open their own `.modelos` workspace. Node modules are local Python programs and signature inspection imports them with the permissions of the user running the designer.
+Open http://127.0.0.1:3001/dsd. Use `--port` to change the port or
+`--project` to select a different project directory. Each project keeps its
+workflows, schemas and node sources in its own `.modelos` directory. A new
+workspace starts with Add Node and Multiply Node. Node inspection imports
+project Python code with your user permissions.
 
-The launcher starts a local Prefect service and shuts it down on exit. Set `PREFECT_API_URL` to use an existing Prefect server. Simulate compiles an outdated workflow and runs it. Debug opens the current run in Prefect.
+The launcher starts a local Prefect service and shuts it down on exit. Set
+`PREFECT_API_URL` to use an existing service. Simulate compiles and runs a
+workflow. Debug opens the current run in Prefect.
 
-## macOS
+## Update
 
-From the source checkout on a Mac with Python 3.13, create a virtual environment and install the prebuilt designer.
-
-```sh
-python3.13 -m venv ~/.venvs/modelos
-~/.venvs/modelos/bin/python -m pip install .
-```
-
-Change to your workflow project, then run `~/.venvs/modelos/bin/modelos serve`. Open `http://127.0.0.1:3001/dsd` in your browser. The same wheel is used on Apple Silicon and Intel, and pip selects native dependencies for the Mac.
+Stop Designer, run `uv tool upgrade modelos-designer`, then run `modelos serve`
+from the same project. Upgrading the tool preserves the project workspace.
+Select a different supported interpreter with
+`uv tool install --force --python 3.12 modelos-designer`. The release matrix
+targets CPython 3.11 through 3.14 on Windows, Linux and macOS.
 
 ## Author nodes with a coding agent
 

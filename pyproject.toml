@@ -4,7 +4,7 @@ version = "0.1.0"
 license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
-requires-python = ">=3.13,<3.14"
+requires-python = ">=3.11,<3.15"
 dependencies = [
     "mini-racer>=0.14,<0.15",
     "filelock>=3.16",

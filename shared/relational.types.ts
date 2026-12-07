@@ -1,4 +1,4 @@
-// Generated from devOS.domain.relational.SchemaDocument.
+// model_os relational schema interchange contract.
 
 export type CheckConstraint = {
   "id": string;
